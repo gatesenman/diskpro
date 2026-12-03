@@ -41,4 +41,16 @@ public class LeftoverGuardsTests
         Assert.Contains("保护", r[0].Reason);
         Assert.True(File.Exists(src));
     }
+
+    [Fact]
+    public void UserExclusion_HonorsBareFileName()
+    {
+        using var t = new TempDir();
+        var secret = t.File("data/secret.txt", 100);
+        var other = t.File("data/other.txt", 100);
+        var g = OpenGuard();
+        g.SetUserExclusions(new[] { "secret.txt" });
+        Assert.NotNull(g.CheckDeletable(secret, new[] { t.Path }));
+        Assert.Null(g.CheckDeletable(other, new[] { t.Path }));
+    }
 }
