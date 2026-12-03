@@ -28,4 +28,17 @@ public class LeftoverGuardsTests
         Assert.True(SizeFormatter.TryParse("8PB", out var b));
         Assert.Equal(8L << 50, b);
     }
+
+    [Fact]
+    public void FileMover_RejectsProtectedDestination()
+    {
+        using var t = new TempDir();
+        var src = t.File("src/a.bin", 10);
+        var dest = t.Dir("sys");
+        var g = new SafetyGuard(new[] { dest }, Array.Empty<string>());
+        var r = new FileMover(g, new NullLogger()).Move(new[] { src }, Path.GetDirectoryName(src)!, dest, dryRun: false);
+        Assert.False(r[0].Success);
+        Assert.Contains("保护", r[0].Reason);
+        Assert.True(File.Exists(src));
+    }
 }

@@ -34,6 +34,16 @@ public sealed class FileMover
     {
         var results = new List<MoveItemResult>();
         if (PathUtil.IsUnder(targetDir, sourceScope) && !dryRun) { }
+        var destBlock = _guard.CheckDeletable(targetDir, new[] { targetDir });
+        if (destBlock != null)
+        {
+            foreach (var f in files)
+            {
+                long blockedSize = 0; try { blockedSize = new FileInfo(f).Length; } catch { }
+                results.Add(new(f, null, false, destBlock, blockedSize));
+            }
+            return results;
+        }
         foreach (var f in files)
         {
             ct.ThrowIfCancellationRequested();
