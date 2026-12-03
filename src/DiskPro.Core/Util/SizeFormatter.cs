@@ -26,8 +26,10 @@ public static class SizeFormatter
         long[] mv = { 1L << 50, 1L << 40, 1L << 30, 1L << 20, 1L << 10, 1L << 50, 1L << 40, 1L << 30, 1L << 20, 1L << 10, 1 };
         for (int i = 0; i < suf.Length; i++)
             if (s.EndsWith(suf[i])) { mul = mv[i]; s = s[..^suf[i].Length]; break; }
-        if (!double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var d) || d < 0) return false;
-        bytes = (long)(d * mul);
+        if (!double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var d) || d < 0 || double.IsNaN(d) || double.IsInfinity(d)) return false;
+        var product = d * mul;
+        if (product > long.MaxValue) return false;
+        bytes = (long)product;
         return true;
     }
 }

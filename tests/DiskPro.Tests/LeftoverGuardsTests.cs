@@ -19,4 +19,13 @@ public class LeftoverGuardsTests
         Assert.False(string.IsNullOrWhiteSpace(s[1..]));
         Assert.Equal("-1.00 KB", SizeFormatter.Format(-1024));
     }
+
+    [Fact]
+    public void TryParse_RejectsMagnitudesThatOverflowInt64()
+    {
+        Assert.False(SizeFormatter.TryParse("10000PB", out _));
+        Assert.False(SizeFormatter.TryParse("99999PB", out _));
+        Assert.True(SizeFormatter.TryParse("8PB", out var b));
+        Assert.Equal(8L << 50, b);
+    }
 }
