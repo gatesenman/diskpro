@@ -7,6 +7,8 @@ public static class SizeFormatter
 
     public static string Format(long bytes)
     {
+        // -long.MinValue overflows in two's complement and would recurse forever.
+        if (bytes == long.MinValue) return "-8192 PB";
         if (bytes < 0) return "-" + Format(-bytes);
         double v = bytes; int u = 0;
         while (v >= 1024 && u < Units.Length - 1) { v /= 1024; u++; }
@@ -24,8 +26,10 @@ public static class SizeFormatter
         long[] mv = { 1L << 50, 1L << 40, 1L << 30, 1L << 20, 1L << 10, 1L << 50, 1L << 40, 1L << 30, 1L << 20, 1L << 10, 1 };
         for (int i = 0; i < suf.Length; i++)
             if (s.EndsWith(suf[i])) { mul = mv[i]; s = s[..^suf[i].Length]; break; }
-        if (!double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var d) || d < 0) return false;
-        bytes = (long)(d * mul);
+        if (!double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var d) || d < 0 || double.IsNaN(d) || double.IsInfinity(d)) return false;
+        var product = d * mul;
+        if (product > long.MaxValue) return false;
+        bytes = (long)product;
         return true;
     }
 }

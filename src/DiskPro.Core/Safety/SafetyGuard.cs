@@ -30,6 +30,11 @@ public sealed class SafetyGuard
                 if (path.EndsWith(e[1..], StringComparison.OrdinalIgnoreCase)) return true;
             }
             else if (Path.IsPathRooted(e) && PathUtil.IsUnder(path, e)) return true;
+            else if (!string.IsNullOrWhiteSpace(e) && !Path.IsPathRooted(e))
+            {
+                var parts = path.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+                if (parts.Any(part => part.Equals(e, StringComparison.OrdinalIgnoreCase))) return true;
+            }
         }
         return false;
     }
