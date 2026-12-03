@@ -7,6 +7,8 @@ public static class SizeFormatter
 
     public static string Format(long bytes)
     {
+        // -long.MinValue overflows in two's complement and would recurse forever.
+        if (bytes == long.MinValue) return "-8192 PB";
         if (bytes < 0) return "-" + Format(-bytes);
         double v = bytes; int u = 0;
         while (v >= 1024 && u < Units.Length - 1) { v /= 1024; u++; }
