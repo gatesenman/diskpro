@@ -53,4 +53,11 @@ public class LeftoverGuardsTests
         Assert.NotNull(g.CheckDeletable(secret, new[] { t.Path }));
         Assert.Null(g.CheckDeletable(other, new[] { t.Path }));
     }
+
+    [Fact]
+    public void ParseSize_DoesNotWrapOverflowingMagnitudes()
+    {
+        Assert.Equal(0, SystemOptimizer.ParseSize("9000000 TB"));
+        Assert.Equal(512L << 20, SystemOptimizer.ParseSize("512 MB"));
+    }
 }

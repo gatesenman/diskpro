@@ -101,7 +101,9 @@ public sealed class SystemOptimizer
         var m = System.Text.RegularExpressions.Regex.Match(s, @"([\d.,]+)\s*(字节|bytes|B|KB|MB|GB|TB)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
         if (!m.Success || !double.TryParse(m.Groups[1].Value.Replace(",", ""), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var v)) return 0;
         var mul = m.Groups[2].Value.ToUpperInvariant() switch { "KB" => 1L << 10, "MB" => 1L << 20, "GB" => 1L << 30, "TB" => 1L << 40, _ => 1L };
-        return (long)(v * mul);
+        var product = v * mul;
+        if (double.IsNaN(product) || double.IsInfinity(product) || product > long.MaxValue) return 0;
+        return (long)product;
     }
 
     public IEnumerable<DriverPackage> EnumerateOemDrivers()
