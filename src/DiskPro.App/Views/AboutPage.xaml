@@ -31,6 +31,18 @@
                      Text="DiskPro 遵循“先预览、后确认、可回收”的原则：所有删除操作都会列出清单与大小并要求确认，个人文件默认移入回收站，并写入操作日志。System32、WinSxS、Program Files 根目录等系统关键位置受硬性保护，任何模块都无法删除。隐私清理绝不触碰已保存的密码与书签；聊天软件专清不会列出聊天记录数据库。"/>
         </StackPanel>
       </Border>
+
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <TextBlock Text="版本与更新" Style="{StaticResource H2}" Margin="0,0,0,10"/>
+          <TextBlock x:Name="UpdateStatus" Style="{StaticResource Body}" Foreground="{DynamicResource TextSecondaryBrush}" Text="点击下方按钮检查 GitHub Release 更新。"/>
+          <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+            <Button Style="{StaticResource PrimaryButton}" Content="检查更新" Click="OnCheckUpdate" MinHeight="32" Margin="0,0,8,0"/>
+            <Button Style="{StaticResource GhostButton}" Content="打开 Release 页" Click="OnOpenRelease" MinHeight="32"/>
+          </StackPanel>
+          <TextBlock Margin="0,14,0,0" Style="{StaticResource Muted}" Text="Copyright © 2026 gaosichun540（ken · https://x.com/gaosichun540）"/>
+        </StackPanel>
+      </Border>
     </StackPanel>
   </ScrollViewer>
 </UserControl>
