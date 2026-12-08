@@ -73,7 +73,7 @@ public sealed class SettingsViewModel : PageViewModel
 public sealed class AboutViewModel : PageViewModel
 {
     public override string Title => "关于";
-    public override string Subtitle => "专业、安全的 Windows C 盘空间清理工具";
+    public override string Subtitle => "专业、安全的 Windows C 盘空间清理工具 · Copyright © 2026 gaosichun540（ken · https://x.com/gaosichun540）";
     public string Version => typeof(AboutViewModel).Assembly.GetName().Version?.ToString(3) ?? "2.0.0";
     public string DataDir => DiskPro.App.App.DataDir;
     public System.Windows.Input.ICommand OpenDataCommand => new RelayCommand(() => Dialogs.OpenLocation(DataDir));
